@@ -1,4 +1,4 @@
-# CS210 Project: NEOM Task Manager
+# Data Structures Project: NEOM Task Manager
 
 A Java console program that manages construction tasks by sector. It uses a self-balancing AVL tree, a queue, a stack and linked lists.
 
