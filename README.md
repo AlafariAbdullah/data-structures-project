@@ -6,13 +6,6 @@ Built for CS210: Data Structures at Prince Sultan University, semester 2026 1.
 
 **The source code is in [`src/main/java`](src/main/java).** Start with [`Solution.java`](src/main/java/Solution.java).
 
-## Run
-Requires Java 17. From the project folder:
-
-```bash
-javac -d out src/main/java/*.java
-java -cp out Solution
-```
 
 ## Commands
 | Command | Action |
