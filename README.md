@@ -2,7 +2,7 @@
 
 A Java console program that manages construction tasks by sector. It uses a self-balancing AVL tree, a queue, a stack and linked lists.
 
-Built for CS210: Data Structures at Prince Sultan University, semester 2026 1.
+Built for CS210: Data Structures at Prince Sultan University, semester 252.
 
 **The source code is in [`src/main/java`](src/main/java).** Start with [`Solution.java`](src/main/java/Solution.java).
 
