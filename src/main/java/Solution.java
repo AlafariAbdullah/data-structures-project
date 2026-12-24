@@ -8,9 +8,20 @@ public class Solution {
         NEOM_Core system = new NEOM_Core();
         Scanner input = new Scanner(System.in);
 
-        while(input.hasNext()){
+        System.out.println("=== NEOM Task Manager ===");
+        System.out.println("1) Load tasks from a file");
+        System.out.println("2) Process the next task");
+        System.out.println("3) Undo the last added task");
+        System.out.println("4) Show all sectors");
+        System.out.println("5) Show deployment history");
+        System.out.println("6) Search for a sector");
+
+        while(true){
+            System.out.print("\nEnter command (1-6): ");
+            if(!input.hasNext()) break;
+
             if(!input.hasNextInt()){
-                System.out.println(Colors.RED + "[Error] Invalid commnad\t (1-6)"+ Colors.RESET);
+                System.out.println(Colors.RED + "[Error] Invalid command (1-6)"+ Colors.RESET);
                 input.next();
                 continue;
             }
@@ -18,6 +29,7 @@ public class Solution {
 
             switch(command){
                 case 1:
+                    System.out.print("Enter file name: ");
                     String filename = input.next();
                     System.out.println("[System] Reading "+ filename +" ...");
                     int count = bulkAddTasks(system, filename);
@@ -29,7 +41,7 @@ public class Solution {
                     break;
 
                 case 3:
-                    System.out.println(Colors.RED+"[Undo] Reversing last action...");
+                    System.out.println(Colors.RED+"[Undo] Reversing last action..." + Colors.RESET);
                     system.undoLastAction();
                     break;
 
@@ -44,12 +56,13 @@ public class Solution {
                     break;
 
                 case 6:
+                    System.out.print("Enter sector ID: ");
                     int sectorID = input.nextInt();
                     system.searchSector(sectorID);
                     break;
 
                 default:
-                    System.out.println("Invalid command");
+                    System.out.println("Invalid command (1-6)");
             }
         }
     }
@@ -58,19 +71,17 @@ public class Solution {
         try{
             File file = new File(filename);
             Scanner fileScanner = new Scanner(file);
-            while(fileScanner.hasNextLine()){ 
-                String line = fileScanner.nextLine(); 
-                if(line.trim().isEmpty()) continue; 
-                String[] parts = line.split(",", 3); 
+            while(fileScanner.hasNextLine()){
+                String line = fileScanner.nextLine();
+                if(line.trim().isEmpty()) continue;
+                String[] parts = line.split(",", 3);
                 if(parts.length < 3) continue;
                 system.addTask(Integer.parseInt(parts[0].trim()), parts[1].trim(), parts[2].trim());
                 count++;
             }
         } catch(FileNotFoundException e){
-    
             System.out.println("File not found: " + filename);
-    
-        }    
+        }
         return count;
     }
 }
